@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #faf8f5;
+    color: #2c2c2c;
+    margin: 0;
+    padding: 0;
+  }
+
+  ::selection {
+    background-color: #2c2c2c;
+    color: #faf8f5;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.4;
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .dot-lived {
+    background-color: #3d3d3d;
+  }
+
+  .dot-remaining {
+    background-color: #d4d4d4;
+  }
+
+  .dot-present {
+    background-color: #2c2c2c;
+    animation: pulse-present 3s ease-in-out infinite;
+  }
+
+  .dot-base {
+    border-radius: 9999px;
+    transition: transform 0.1s ease, opacity 0.1s ease;
+    cursor: default;
+    flex-shrink: 0;
+  }
+
+  .dot-base:hover {
+    transform: scale(1.5);
+    opacity: 1 !important;
+  }
+}
+
+@keyframes pulse-present {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(44, 44, 44, 0.4);
+  }
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 0 4px rgba(44, 44, 44, 0);
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+  border-radius: 2px;
+}
